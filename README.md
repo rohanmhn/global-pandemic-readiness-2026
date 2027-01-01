@@ -23,7 +23,7 @@ flowchart LR
         C\[WHO GHO<br/>Doctors, Nurses, Hospital Beds]
     end
 
-    subgraph SQL in python\["2. SQL Relational Staging"]
+    subgraph SQLinpython\["2. SQL Relational Staging"]
         D\[DDL \& Composite Key<br/>ISO-3 + Year]
         E\[Deduplication \& LEFT JOINs<br/>985 Rows × 41 Cols]
         F\[KPI \& Watchlist Views<br/>LAG Momentum \& Tiers]
