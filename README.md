@@ -41,4 +41,14 @@ flowchart LR
         L\[Power BI \& Tableau<br/>3-Page Executive Dashboard]
     end
 
-    A \& B \& C --> D --> E --> F --> G --> H --> I --> J --> K --> L
+    A --> D
+    B --> D
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+    H --> I
+    I --> J
+    J --> K
+    K --> L
