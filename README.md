@@ -24,7 +24,7 @@ flowchart LR
         C["WHO GHO<br/>Doctors, Nurses, Hospital Beds"]
     end
 
-    subgraph S2["2. SQL Relational Staging"]
+    subgraph S2["2. SQLin Python Relational Staging"]
         direction TB
         D["DDL and Composite Key<br/>ISO-3 + Year"]
         E["Deduplication and LEFT JOINs<br/>985 Rows x 41 Cols"]
@@ -46,6 +46,9 @@ flowchart LR
         K["2026 Refit<br/>196 Countries"]
         L["Power BI and Tableau<br/>3-Page Executive Dashboard"]
         K --> L
+    end
+
+    S1 --> S2 --> S3 --> S4
     end
 
     S1 --> S2 --> S3 --> S4
