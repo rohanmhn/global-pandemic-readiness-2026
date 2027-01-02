@@ -17,36 +17,38 @@ WHO Level 5 Ready Status (`> 80`): Binary classification with calibrated probabi
 Architecture Pipeline
 ```mermaid
 flowchart LR
-    subgraph Sources\["1. Multi-Source Data (2021–2025)"]
-        A\[WHO e-SPAR<br/>26 IHR Sub-Indicators]
-        B\[World Bank WDI<br/>GDP, Health Exp, Pop 65+, Density]
-        C\[WHO GHO<br/>Doctors, Nurses, Hospital Beds]
+    subgraph S1["1. Multi-Source Data (2021-2025)"]
+        direction TB
+        A["WHO e-SPAR<br/>26 IHR Sub-Indicators"]
+        B["World Bank WDI<br/>GDP, Health Exp, Pop 65+, Density"]
+        C["WHO GHO<br/>Doctors, Nurses, Hospital Beds"]
     end
 
-    subgraph SQLinpython\["2. SQL Relational Staging"]
-        D\[DDL \& Composite Key<br/>ISO-3 + Year]
-        E\[Deduplication \& LEFT JOINs<br/>985 Rows × 41 Cols]
-        F\[KPI \& Watchlist Views<br/>LAG Momentum \& Tiers]
+    subgraph S2["2. SQL Relational Staging"]
+        direction TB
+        D["DDL and Composite Key<br/>ISO-3 + Year"]
+        E["Deduplication and LEFT JOINs<br/>985 Rows x 41 Cols"]
+        F["KPI and Watchlist Views<br/>LAG Momentum and Tiers"]
+        D --> E --> F
     end
 
-    subgraph Python\["3. Python Causal ML Pipeline"]
-        G\[MNAR Audit \& YoY Check<br/>r > 0.994 Stability]
-        H\[2016–2020 Seed + ffill<br/>8 Pillars \& VIF 16.22 → 7.21]
-        I\[Chronological Split<br/>2021–23 Train → 2024→25 Test]
-        J\[Models: Persistence, Ridge,<br/>RF, XGBoost Native NaN]
+    subgraph S3["3. Python Causal ML Pipeline"]
+        direction TB
+        G["MNAR Audit and YoY Check<br/>r > 0.994 Stability"]
+        H["2016-2020 Seed + ffill<br/>8 Pillars and VIF 16.22 to 7.21"]
+        I["Chronological Split<br/>2021-23 Train to 2024-25 Test"]
+        J["Models: Persistence, Ridge,<br/>RF, XGBoost Native NaN"]
+        G --> H --> I --> J
     end
 
-    subgraph BI\["4. Interactive BI \& Forecast"]
-        K\[2026 Refit<br/>196 Countries]
-        L\[Power BI \& Tableau<br/>3-Page Executive Dashboard]
+    subgraph S4["4. Interactive BI and Forecast"]
+        direction TB
+        K["2026 Refit<br/>196 Countries"]
+        L["Power BI and Tableau<br/>3-Page Executive Dashboard"]
+        K --> L
     end
 
-    A --> D
-    B --> D
-    C --> D
-    D --> E
-    E --> F
-    F --> G
+    S1 --> S2 --> S3 --> S4
     G --> H
     H --> I
     I --> J
