@@ -50,10 +50,3 @@ flowchart LR
 
     S1 --> S2 --> S3 --> S4
     end
-
-    S1 --> S2 --> S3 --> S4
-    G --> H
-    H --> I
-    I --> J
-    J --> K
-    K --> L
